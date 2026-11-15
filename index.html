@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Thenuka Dissanayaka - Data Analyst Portfolio">
+    <meta name="theme-color" content="#071326">
+
+    <title>Thenuka Dissanayaka | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <h2>Thenuka<span>.</span></h2>
+        <div class="loader-line"></div>
+        <p>LOADING PORTFOLIO</p>
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- BACKGROUND PARTICLES -->
+    <canvas id="particles"></canvas>
+
+
+    <!-- NAVIGATION -->
+    <header>
+
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                Thenuka<span>.</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <button id="theme-toggle" aria-label="Toggle theme">
+                    🌙
+                </button>
+
+                <button id="menu-toggle"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <video class="hero-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline
+                   preload="metadata"
+                   poster="images/profile.png">
+
+                <source src="videos/hero-tech.mp4" type="video/mp4">
+
+            </video>
+
+            <div class="hero-overlay"></div>
+
+
+            <div class="hero-container container">
+
+                <!-- LEFT CONTENT -->
+                <div class="hero-content reveal">
+
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        ASPIRING DATA ANALYST
+                    </div>
+
+                    <p class="eyebrow">
+                        WELCOME TO MY DIGITAL WORLD
+                    </p>
+
+                    <h1>
+                        I'm <span>Thenuka</span><br>
+                        Dissanayaka
+                    </h1>
+
+                    <h2>
+                        I am a
+                        <span id="typing-text">Data Analyst</span>
+                    </h2>
+
+                    <p class="hero-description">
+                        Transforming raw data into meaningful insights.
+                        Passionate about Data Analytics, Business Intelligence,
+                        Python and Programming.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects" class="btn primary">
+                            Explore My Projects ↗
+                        </a>
+
+                        <a href="#contact" class="btn outline">
+                            Contact Me
+                        </a>
+
+                    </div>
+
+                    <div class="social-links">
+
+                        <a href="https://github.com/Thenuka-Dissanayaka"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT PROFILE DESIGN -->
+                <div class="hero-visual reveal">
+
+                    <div class="orbit orbit-one"></div>
+
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="orbit orbit-three"></div>
+
+
+                    <div class="profile-glow">
+
+                        <img src="images/profile.png"
+                             alt="Thenuka Dissanayaka Profile"
+                             class="profile-circle">
+
+                    </div>
+
+
+                    <!-- FLOATING CARDS -->
+
+                    <div class="floating-card card-one">
+
+                        <span>📊</span>
+
+                        <div>
+                            <strong>Analytics</strong>
+                            <small>Data Insights</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-two">
+
+                        <span>🐍</span>
+
+                        <div>
+                            <strong>Python</strong>
+                            <small>Programming</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-three">
+
+                        <span>📈</span>
+
+                        <div>
+                            <strong>Power BI</strong>
+                            <small>Visualization</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="#about" class="scroll-down">
+                SCROLL TO EXPLORE
+                <span>↓</span>
+            </a>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="section container" id="about">
+
+            <div class="section-title reveal">
+
+                <p>GET TO KNOW ME</p>
+
+                <h2>About <span>Me</span></h2>
+
+                <p>
+                    A little about my learning journey and interests.
+                </p>
+
+            </div>
+
+
+            <div class="about-card reveal">
+
+                <div class="about-number">
+                    <span>01</span>
+                    <small>MY JOURNEY</small>
+                </div>
+
+
+                <div class="about-content">
+
+                    <h3>Curiosity Meets Data.</h3>
+
+                    <p>
+                        I am an undergraduate following the Bachelor of
+                        Information and Communication Technology (Honours)
+                        degree at the University of Vavuniya.
+                    </p>
+
+                    <p>
+                        I am passionate about Data Analytics,
+                        Business Intelligence and Programming.
+                        I enjoy working with data, discovering patterns
+                        and creating meaningful visualizations.
+                    </p>
+
+                    <p>
+                        My goal is to develop my technical knowledge
+                        and grow as a Data Analyst.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span>Data Analytics</span>
+                        <span>Business Intelligence</span>
+                        <span>Programming</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CINEMATIC VIDEO SECTION -->
+        <section class="cinematic-banner">
+
+            <video autoplay muted loop playsinline preload="metadata">
+
+                <source src="videos/about-office.mp4"
+                        type="video/mp4">
+
+            </video>
+
+            <div class="banner-overlay"></div>
+
+            <div class="banner-content reveal">
+
+                <p>LEARN · ANALYZE · INNOVATE</p>
+
+                <h2>
+                    Driven by Data.<br>
+                    Inspired by Technology.
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS SECTION -->
+        <section class="section container" id="skills">
+
+            <div class="section-title reveal">
+
+                <p>WHAT I WORK WITH</p>
+
+                <h2>Technical <span>Skills</span></h2>
+
+                <p>
+                    Tools and technologies used in my learning and projects.
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+                <div class="skill-card reveal">
+                    <span>📊</span>
+                    <h3>Power BI</h3>
+                    <p>Dashboards & Visualization</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>🗄️</span>
+                    <h3>SQL</h3>
+                    <p>Database & Queries</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>🐍</span>
+                    <h3>Python</h3>
+                    <p>Data Analysis & Programming</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>📗</span>
+                    <h3>Excel</h3>
+                    <p>Data Cleaning & Analysis</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>📈</span>
+                    <h3>Statistics</h3>
+                    <p>Statistical Analysis</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>☕</span>
+                    <h3>Java</h3>
+                    <p>Programming & OOP</p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <span>⚙️</span>
+                    <h3>Power Query</h3>
+                    <p>Data Transformation</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section class="section container" id="projects">
+
+            <div class="section-title reveal">
+
+                <p>MY RECENT WORK</p>
+
+                <h2>Featured <span>Projects</span></h2>
+
+                <p>
+                    Selected projects showcasing my data analytics skills.
+                </p>
+
+            </div>
+
+
+            <!-- SALES PROJECT -->
+            <article class="project-row reveal">
+
+                <div class="project-media">
+
+                    <video class="project-video"
+                           autoplay
+                           muted
+                           loop
+                           playsinline
+                           preload="metadata"
+                           poster="images/sales-dashboard.jpeg">
+
+                        <source src="videos/sales-demo.mp4"
+                                type="video/mp4">
+
+                    </video>
+
+                    <div class="video-overlay"></div>
+
+                    <span class="video-indicator">
+                        <i></i> VIDEO PREVIEW
+                    </span>
+
+                    <div class="project-label">
+                        01 / SALES ANALYTICS
+                    </div>
+
+                </div>
+
+
+                <div class="project-details">
+
+                    <div class="project-tags">
+
+                        <span>Power BI</span>
+                        <span>Excel</span>
+                        <span>DAX</span>
+                        <span>Power Query</span>
+
+                    </div>
+
+                    <h3>Sales Performance Dashboard</h3>
+
+                    <p>
+                        Developed an interactive Sales Performance
+                        Dashboard to explore business performance,
+                        sales trends, profit, orders and customers.
+                    </p>
+
+                    <div class="project-meta">
+
+                        <span>◆ Business Intelligence</span>
+                        <span>◆ Power BI, Excel, Power Query</span>
+
+                    </div>
+
+                    <a href="https://github.com/Thenuka-Dissanayaka/Sales-Performance-Dashboard-PowerBI"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- TOURISM PROJECT -->
+            <article class="project-row reverse reveal">
+
+                <div class="project-media">
+
+                    <video class="project-video"
+                           autoplay
+                           muted
+                           loop
+                           playsinline
+                           preload="metadata"
+                           poster="images/tourism-dashboard.png.jpeg">
+
+                        <source src="videos/tourism-demo.mp4"
+                                type="video/mp4">
+
+                    </video>
+
+                    <div class="video-overlay"></div>
+
+                    <span class="video-indicator">
+                        <i></i> VIDEO PREVIEW
+                    </span>
+
+                    <div class="project-label">
+                        02 / TOURISM ANALYTICS
+                    </div>
+
+                </div>
+
+
+                <div class="project-details">
+
+                    <div class="project-tags">
+
+                        <span>Power BI</span>
+                        <span>Excel</span>
+                        <span>Python</span>
+                        <span>SQL</span>
+
+                    </div>
+
+                    <h3>Sri Lanka Tourism Analytics</h3>
+
+                    <p>
+                        An analytical project exploring Sri Lanka
+                        tourism data through data cleaning,
+                        transformation, analysis and visualization
+                        using Power BI, Excel and Python.
+                    </p>
+
+                    <div class="project-meta">
+
+                        <span>◆ Tourism Data Analytics</span>
+                        <span>◆ Power BI, Excel, Python</span>
+
+                    </div>
+
+                    <a href="https://github.com/Thenuka-Dissanayaka/Sri-Lanka-Tourism-Analytics"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+        <section class="section container" id="education">
+
+            <div class="section-title reveal">
+
+                <p>MY ACADEMIC BACKGROUND</p>
+
+                <h2>My <span>Education</span></h2>
+
+            </div>
+
+
+            <div class="education-card reveal">
+
+                <div class="education-icon">🎓</div>
+
+                <div>
+
+                    <small>UNDERGRADUATE</small>
+
+                    <h3>University of Vavuniya</h3>
+
+                    <p>
+                        Bachelor of Information and Communication
+                        Technology (Honours)
+                    </p>
+
+                    <span>Currently Studying</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+
+            <div class="contact-content reveal">
+
+                <p>LET'S CONNECT</p>
+
+                <h2>
+                    Let's Create Something
+                    <span>Meaningful.</span>
+                </h2>
+
+                <p>
+                    Interested in Data Analytics, Business Intelligence
+                    and Technology? Feel free to connect with me.
+                </p>
+
+                <a href="mailto:thenukasandeepa.dev@gmail.com"
+                   class="btn primary">
+
+                    Get In Touch ↗
+
+                </a>
+
+
+                <div class="contact-links">
+
+                    <a href="mailto:thenukasandeepa.dev@gmail.com">
+                        Email
+                    </a>
+
+                    <a href="https://github.com/Thenuka-Dissanayaka"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+
+                </div>
+
+                <p class="location">
+                    Galnewa, Anuradhapura, Sri Lanka
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Thenuka Dissanayaka.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
