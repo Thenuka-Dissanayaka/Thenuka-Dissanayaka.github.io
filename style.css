@@ -166,8 +166,6 @@ header{position:sticky;top:0;z-index:1000;background:var(--surface);box-shadow:0
 .cv-icon{font-size:45px}
 .cv-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cv-outline{color:var(--primary);border:1px solid var(--primary)}
-.cv-preview{max-width:750px;margin:35px auto 0;border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
-.cv-preview iframe{display:block;width:100%;height:720px;border:0;background:var(--surface)}
 
 /* Contact */
 .contact{padding:110px 7%;text-align:center;background:radial-gradient(circle at 50% 0,rgba(37,99,235,.2),transparent 60%),#091426;color:#fff}
@@ -218,7 +216,6 @@ footer{padding:25px;text-align:center;background:var(--surface);color:var(--mute
   .education-card{padding:25px}
   .cv-card{flex-direction:column;text-align:center;padding:25px}
   .cv-buttons{justify-content:center}
-  .cv-preview{display:none} /* PDF iframes work poorly on phones; buttons are used instead */
   .contact{padding:85px 6%}
 }
 
