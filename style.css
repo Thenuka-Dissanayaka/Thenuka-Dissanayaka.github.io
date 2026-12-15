@@ -61,24 +61,36 @@ header{position:sticky;top:0;z-index:1000;background:var(--surface);box-shadow:0
 .social-links a{color:#dbeafe;font-size:14px;font-weight:bold}
 
 /* 6. PROFILE VISUAL */
-.hero-visual{position:relative;width:min(100%,440px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
-.orbit{position:absolute;border:1px solid rgba(96,165,250,.35);border-radius:50%;pointer-events:none}
-.orbit-one{width:95%;height:95%;animation:orbitRotate 150s linear infinite}
-.orbit-two{width:78%;height:78%;border-style:dashed;animation:orbitRotate 120s linear infinite reverse}
-.orbit-three{width:62%;height:62%;border-color:rgba(6,182,212,.3);animation:orbitRotate 180s linear infinite}
+.hero-visual{position:relative;width:min(100%,500px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+/* soft glow behind everything */
+.hero-visual::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.38),rgba(6,182,212,.12) 55%,transparent 72%);filter:blur(30px)}
+/* orbit rings with travelling dots */
+.orbit{position:absolute;border:1px solid rgba(96,165,250,.28);border-radius:50%;pointer-events:none}
+.orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#60a5fa;box-shadow:0 0 14px 2px #60a5fa}
+.orbit-one{width:100%;height:100%;animation:orbitRotate 40s linear infinite}
+.orbit-two{width:84%;height:84%;border-style:dashed;border-color:rgba(147,197,253,.22);animation:orbitRotate 60s linear infinite reverse}
+.orbit-two::after{background:#8b5cf6;box-shadow:0 0 14px 2px #8b5cf6;width:8px;height:8px;margin-left:-4px;top:-4px}
+.orbit-three{width:72%;height:72%;border-color:rgba(6,182,212,.3);animation:orbitRotate 30s linear infinite}
+.orbit-three::after{background:#06b6d4;box-shadow:0 0 14px 2px #06b6d4;width:8px;height:8px;margin-left:-4px;top:-4px}
 @keyframes orbitRotate{to{transform:rotate(360deg)}}
-.profile-glow{position:relative;z-index:2;width:46%;aspect-ratio:1;padding:5px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#06b6d4,#8b5cf6);box-shadow:0 0 25px rgba(37,99,235,.6),0 0 55px rgba(6,182,212,.25)}
-.profile-circle{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #071326;transition:transform .7s ease}
-.profile-glow:hover .profile-circle{transform:scale(1.035)}
-.floating-card{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 15px;background:rgba(14,25,43,.95);border:1px solid #334b70;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);color:#fff}
+/* photo with a spinning gradient ring */
+.profile-glow{position:relative;z-index:2;width:58%;aspect-ratio:1;border-radius:50%;padding:0}
+.profile-glow::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,#2563eb,#06b6d4,#8b5cf6,#2563eb);animation:orbitRotate 8s linear infinite;box-shadow:0 0 40px rgba(37,99,235,.55),0 0 90px rgba(6,182,212,.25)}
+.profile-circle{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;border:6px solid #071326;background:#0b1a33;transition:transform .7s ease}
+.profile-glow:hover .profile-circle{transform:scale(1.03)}
+/* glass floating cards */
+.floating-card{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:#fff;animation:cardFloat 6s ease-in-out infinite}
 .floating-card .skill-icon{width:38px;height:38px;margin:0;border-radius:10px;background:#fff;border:0;font-size:20px}
 .floating-card .skill-icon img,.floating-card .skill-icon svg{width:24px;height:24px}
 .floating-card strong,.floating-card small{display:block}
 .floating-card strong{font-size:12px}
-.floating-card small{color:#a9b7cc;font-size:10px}
-.card-one{top:12%;left:-2%}
-.card-two{right:-2%;top:43%}
-.card-three{bottom:10%;left:3%}
+.floating-card small{color:#b6c4da;font-size:10px}
+.card-one{top:9%;left:-2%}
+.card-two{right:-4%;top:40%;animation-delay:-2s}
+.card-three{bottom:12%;left:0;animation-delay:-4s}
+.card-four{top:12%;right:3%;animation-delay:-3s}
+.photo-badge{position:absolute;z-index:3;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:30px;background:rgba(7,19,38,.85);border:1px solid rgba(96,165,250,.45);color:#dbeafe;font-size:11px;font-weight:bold;letter-spacing:1px}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .scroll-down{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:#cbd5e1;font-size:10px;letter-spacing:2px}
 .scroll-down span{color:#60a5fa;font-size:25px}
 
@@ -227,7 +239,11 @@ footer{padding:25px;text-align:center;background:var(--surface);color:var(--mute
   .hero-buttons{flex-direction:column}
   .hero-buttons .btn,.cv-buttons .btn{width:100%;text-align:center}
   .hero-visual{max-width:300px}
-  .floating-card{padding:7px 9px}
+  .floating-card{padding:7px 9px;gap:7px}
+  .floating-card .skill-icon{width:30px;height:30px}
+  .floating-card .skill-icon img,.floating-card .skill-icon svg{width:19px;height:19px}
+  .card-four{display:none}
+  .photo-badge{font-size:9px;padding:6px 12px}
   .floating-card strong{font-size:10px}
   .floating-card small{font-size:9px}
   .skills-grid,.exp-grid{grid-template-columns:1fr}
