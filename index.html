@@ -1,268 +1,311 @@
-// 1. PAGE LOADER
-window.addEventListener("load", () => {
-  const loader = document.getElementById("loader");
-  if (loader) setTimeout(() => loader.classList.add("hide"), 400);
-});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Thenuka Dissanayaka - Data Analyst Portfolio">
+<meta name="theme-color" content="#071326">
+<title>Thenuka Dissanayaka | Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-// 2. DARK / LIGHT MODE
-const themeButton = document.getElementById("theme-toggle");
-let savedTheme = null;
-try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (e) {}
-if (savedTheme === "dark") document.body.classList.add("dark-mode");
+<a href="#about" class="skip-link">Skip to content</a>
 
-function updateThemeButton() {
-  if (!themeButton) return;
-  themeButton.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-}
-updateThemeButton();
+<!-- LOADER, PROGRESS, PARTICLES -->
+<div class="loader" id="loader"><h2>Thenuka<span>.</span></h2><div class="loader-line"></div><p>LOADING PORTFOLIO</p></div>
+<div class="progress-bar" id="progress-bar"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 
-themeButton?.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
-  try {
-    localStorage.setItem("portfolio-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-  } catch (e) {}
-  updateThemeButton();
-});
+<!-- NAVIGATION -->
+<header>
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="#home" class="logo">Thenuka<span>.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
 
-// 3. MOBILE NAVIGATION
-const menuButton = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+<main>
 
-function closeMenu() {
-  navLinks?.classList.remove("active");
-  menuButton?.setAttribute("aria-expanded", "false");
-  if (menuButton) menuButton.textContent = "☰";
-}
+<!-- HERO -->
+<section class="hero" id="home">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/profile.png" aria-hidden="true">
+    <source src="videos/hero-tech.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
 
-menuButton?.addEventListener("click", () => {
-  const opened = navLinks.classList.toggle("active");
-  menuButton.textContent = opened ? "✕" : "☰";
-  menuButton.setAttribute("aria-expanded", opened);
-});
-document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", closeMenu));
-window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
+  <div class="hero-container container">
+    <div class="hero-content reveal">
+      <div class="status"><span class="status-dot"></span>ASPIRING DATA ANALYST</div>
+      <p class="eyebrow">WELCOME TO MY DIGITAL WORLD</p>
+      <h1>I'm <span>Thenuka</span><br>Dissanayaka</h1>
+      <h2>I am a <span id="typing-text">Data Analyst</span></h2>
+      <p class="hero-description">Transforming raw data into meaningful insights. Passionate about Data Analytics, Business Intelligence, Python and Programming.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">Explore My Projects ↗</a>
+        <a href="#contact" class="btn outline">Contact Me</a>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/Thenuka-Dissanayaka" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
 
-// 4. TYPING ANIMATION
-const typingElement = document.getElementById("typing-text");
-const words = ["Data Analyst", "BI Enthusiast", "Python Developer", "Data Explorer"];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let wordIndex = 0, charIndex = 0, deleting = false;
+    <div class="hero-visual reveal">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+      <div class="profile-glow"><img src="images/profile.png" alt="Thenuka Dissanayaka" class="profile-circle"></div>
+      <div class="floating-card card-one"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="8" height="16" rx="2" fill="#60a5fa"/><rect x="20" y="16" width="8" height="26" rx="2" fill="#2563eb"/><rect x="34" y="6" width="8" height="36" rx="2" fill="#06b6d4"/></svg></span><div><strong>Analytics</strong><small>Data Insights</small></div></div>
+      <div class="floating-card card-two"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" data-fallback="🐍"></span><div><strong>Python</strong><small>Programming</small></div></div>
+      <div class="floating-card card-three"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="24" width="9" height="18" rx="2.5" fill="#F2C811"/><rect x="19.5" y="13" width="9" height="29" rx="2.5" fill="#E8A600"/><rect x="32" y="4" width="9" height="38" rx="2.5" fill="#F2C811"/></svg></span><div><strong>Power BI</strong><small>Visualization</small></div></div>
+      <div class="floating-card card-four"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy" data-fallback="🗄️"></span><div><strong>SQL</strong><small>Databases</small></div></div>
+      <div class="photo-badge">🎓 BICT UNDERGRADUATE</div>
+    </div>
+  </div>
 
-function typeEffect() {
-  if (!typingElement) return;
-  const currentWord = words[wordIndex];
-  charIndex += deleting ? -1 : 1;
-  typingElement.textContent = currentWord.substring(0, charIndex);
-  let speed = deleting ? 60 : 110;
-  if (!deleting && charIndex === currentWord.length) { deleting = true; speed = 1800; }
-  else if (deleting && charIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; speed = 400; }
-  setTimeout(typeEffect, speed);
-}
-if (typingElement) {
-  if (reducedMotion) typingElement.textContent = "Data Analyst";
-  else typeEffect();
-}
+  <a href="#about" class="scroll-down">SCROLL TO EXPLORE <span>↓</span></a>
+</section>
 
-// 5. SCROLL REVEAL
-const revealElements = document.querySelectorAll(".reveal");
-if (reducedMotion || !("IntersectionObserver" in window)) {
-  revealElements.forEach(el => el.classList.add("show"));
-} else {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("show"); observer.unobserve(entry.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
-  revealElements.forEach(el => revealObserver.observe(el));
-}
+<!-- ABOUT -->
+<section class="section container" id="about">
+  <div class="section-title reveal">
+    <p>GET TO KNOW ME</p>
+    <h2>About <span>Me</span></h2>
+    <p>A little about my learning journey and interests.</p>
+  </div>
+  <div class="about-card reveal">
+    <div class="about-number"><span>01</span><small>MY JOURNEY</small></div>
+    <div class="about-content">
+      <h3>Curiosity Meets Data.</h3>
+      <p>I am an undergraduate following the Bachelor of Information and Communication Technology (Honours) degree at the University of Vavuniya.</p>
+      <p>I am passionate about Data Analytics, Business Intelligence and Programming. I enjoy working with data, discovering patterns and creating meaningful visualizations.</p>
+      <p><strong>Career objective:</strong> to develop my technical knowledge, gain practical experience through an internship and grow as a Data Analyst.</p>
+      <div class="tags"><span>Data Analytics</span><span>Business Intelligence</span><span>Programming</span></div>
+    </div>
+  </div>
+</section>
 
-// 6. SCROLL PROGRESS BAR
-const progressBar = document.getElementById("progress-bar");
-let scrollPending = false;
+<!-- BANNER -->
+<section class="cinematic-banner">
+  <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="videos/about-office.mp4" type="video/mp4"></video>
+  <div class="banner-overlay"></div>
+  <div class="banner-content reveal">
+    <p>LEARN · ANALYZE · INNOVATE</p>
+    <h2>Driven by Data.<br>Inspired by Technology.</h2>
+  </div>
+</section>
 
-function updateProgress() {
-  const total = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
-  if (progressBar) progressBar.style.width = progress + "%";
-  scrollPending = false;
-}
-window.addEventListener("scroll", () => {
-  if (!scrollPending) { requestAnimationFrame(updateProgress); scrollPending = true; }
-}, { passive: true });
-updateProgress();
+<!-- SKILLS -->
+<section class="section container" id="skills">
+  <div class="section-title reveal">
+    <p>WHAT I WORK WITH</p>
+    <h2>Technical <span>Skills</span></h2>
+    <p>Tools and technologies used in my learning and projects.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="24" width="9" height="18" rx="2.5" fill="#F2C811"/><rect x="19.5" y="13" width="9" height="29" rx="2.5" fill="#E8A600"/><rect x="32" y="4" width="9" height="38" rx="2.5" fill="#F2C811"/></svg></span><h3>Power BI</h3><p>Dashboards & Visualization</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy" data-fallback="🗄️"></span><h3>SQL</h3><p>Database & Queries</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" data-fallback="🐍"></span><h3>Python</h3><p>Data Analysis & Programming</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><img src="https://cdn.simpleicons.org/microsoftexcel" alt="" loading="lazy" data-fallback="📗"></span><h3>Excel</h3><p>Data Cleaning & Analysis</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="8" height="16" rx="2" fill="#60a5fa"/><rect x="20" y="16" width="8" height="26" rx="2" fill="#2563eb"/><rect x="34" y="6" width="8" height="36" rx="2" fill="#06b6d4"/></svg></span><h3>Statistics</h3><p>Statistical Analysis</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy" data-fallback="☕"></span><h3>Java</h3><p>Programming & OOP</p></div>
+    <div class="skill-card reveal"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M5 19h38M17 9v30" stroke="#2563eb" stroke-width="3"/><path d="M24 31h14m-5-5 5 5-5 5" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Power Query</h3><p>Data Transformation</p></div>
+  </div>
 
-// 7. ACTIVE NAV LINK (highlights the section you are viewing)
-const navAnchors = document.querySelectorAll(".nav-links a");
-const sections = [...navAnchors]
-  .map(a => document.querySelector(a.getAttribute("href")))
-  .filter(Boolean);
+  <!-- EDIT: keep only the soft skills that are honestly true for you -->
+  <div class="soft-skills reveal">
+    <h3>Soft Skills</h3>
+    <div class="tags"><span>Problem Solving</span><span>Teamwork</span><span>Communication</span><span>Time Management</span></div>
+  </div>
+</section>
 
-if ("IntersectionObserver" in window) {
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
-      }
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  sections.forEach(s => navObserver.observe(s));
-}
+<!-- PROJECTS -->
+<section class="section container" id="projects">
+  <div class="section-title reveal">
+    <p>MY RECENT WORK</p>
+    <h2>Featured <span>Projects</span></h2>
+    <p>Selected projects showcasing my data analytics skills.</p>
+  </div>
 
-// 8. PARTICLE BACKGROUND
-const canvas = document.getElementById("particles");
-const ctx = canvas?.getContext("2d");
-let particles = [], canvasWidth = 0, canvasHeight = 0;
-let animationFrame = null, animationRunning = false, pageVisible = !document.hidden;
-const particleSpeed = 0.08;
+  <!-- PROJECT 1 -->
+  <article class="project-row reveal">
+    <div class="project-media">
+      <video class="project-video" autoplay muted loop playsinline preload="metadata" poster="images/sales-dashboard.jpeg">
+        <source src="videos/sales-demo.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+      <span class="video-indicator"><i></i> VIDEO PREVIEW</span>
+      <div class="project-label">01 / SALES ANALYTICS</div>
+    </div>
+    <div class="project-details">
+      <div class="project-tags"><span>Power BI</span><span>Excel</span><span>DAX</span><span>Power Query</span></div>
+      <h3>Sales Performance Dashboard</h3>
+      <p>Developed an interactive Sales Performance Dashboard to explore business performance, sales trends, profit, orders and customers.</p>
+      <p class="project-note"><strong>Problem:</strong> understand sales, profit, orders and customers in one place.</p>
+      <p class="project-note"><strong>My contribution:</strong> prepared the data and built the dashboard and its visuals.</p>
+      <div class="project-meta"><span>◆ Business Intelligence</span><span>◆ Power BI, Excel, Power Query</span></div>
+      <a href="https://github.com/Thenuka-Dissanayaka/Sales-Performance-Dashboard-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link">View Project ↗</a>
+    </div>
+  </article>
 
-function resizeCanvas() {
-  if (!canvas || !ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvasWidth = window.innerWidth;
-  canvasHeight = window.innerHeight;
-  canvas.width = canvasWidth * dpr;
-  canvas.height = canvasHeight * dpr;
-  canvas.style.width = canvasWidth + "px";
-  canvas.style.height = canvasHeight + "px";
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const count = window.innerWidth <= 768 ? 18 : 35;
-  particles = Array.from({ length: count }, () => ({
-    x: Math.random() * canvasWidth,
-    y: Math.random() * canvasHeight,
-    vx: (Math.random() - 0.5) * particleSpeed,
-    vy: (Math.random() - 0.5) * particleSpeed,
-    radius: Math.random() * 1.2 + 0.5
-  }));
-}
+  <!-- PROJECT 2 -->
+  <article class="project-row reverse reveal">
+    <div class="project-media">
+      <video class="project-video" autoplay muted loop playsinline preload="metadata" poster="images/tourism-dashboard.png.jpeg">
+        <source src="videos/tourism-demo.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+      <span class="video-indicator"><i></i> VIDEO PREVIEW</span>
+      <div class="project-label">02 / TOURISM ANALYTICS</div>
+    </div>
+    <div class="project-details">
+      <div class="project-tags"><span>Power BI</span><span>Excel</span><span>Python</span><span>SQL</span></div>
+      <h3>Sri Lanka Tourism Analytics</h3>
+      <p>An analytical project exploring Sri Lanka tourism data through data cleaning, transformation, analysis and visualization using Power BI, Excel and Python.</p>
+      <p class="project-note"><strong>Problem:</strong> find patterns and trends in Sri Lanka tourism data.</p>
+      <p class="project-note"><strong>My contribution:</strong> cleaned, transformed, analysed and visualized the data.</p>
+      <div class="project-meta"><span>◆ Tourism Data Analytics</span><span>◆ Power BI, Excel, Python</span></div>
+      <a href="https://github.com/Thenuka-Dissanayaka/Sri-Lanka-Tourism-Analytics" target="_blank" rel="noopener noreferrer" class="project-link">View Project ↗</a>
+    </div>
+  </article>
 
-function drawParticles() {
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-  const color = document.body.classList.contains("dark-mode") ? "96,165,250" : "37,99,235";
-  const maxDistance = window.innerWidth <= 768 ? 65 : 95;
+  <!-- PROJECT 3: HOTEL MANAGEMENT SYSTEM -->
+  <article class="project-row reveal">
+    <div class="project-media pointer-interactive" data-tilt>
+      <video class="project-video" autoplay muted loop playsinline controls preload="metadata"
+             aria-label="Hotel visual preview">
+        <source src="./videos/hotel-demo.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <div class="video-overlay"></div>
+      <span class="video-indicator"><i></i> HOTEL VISUAL PREVIEW</span>
+      <div class="project-label">03 / HOTEL MANAGEMENT SYSTEM</div>
+    </div>
 
-  particles.forEach((p, index) => {
-    p.x += p.vx; p.y += p.vy;
-    if (p.x < 0 || p.x > canvasWidth) p.vx *= -1;
-    if (p.y < 0 || p.y > canvasHeight) p.vy *= -1;
+    <div class="project-details">
+      <div class="project-tags">
+        <span>C#</span><span>Windows Forms</span><span>.NET Framework 4.8</span><span>SQL Server</span>
+      </div>
+      <h3>Hotel Management System</h3>
+      <p>A desktop application developed to organize hotel operations, including customer, room and booking management.</p>
+      <p class="project-note"><strong>Problem:</strong> keep essential hotel records and booking information organized in one application.</p>
+      <p class="project-note"><strong>My contribution:</strong> developed the Windows Forms application and connected its features with a SQL Server database.</p>
+      <div class="project-meta">
+        <span>◆ Desktop Application Development</span>
+        <span>◆ C#, Windows Forms, SQL Server</span>
+      </div>
+      <a href="https://github.com/Thenuka-Dissanayaka/Hotel-Management-System"
+         target="_blank" rel="noopener noreferrer" class="project-link">
+        View Project ↗
+      </a>
+    </div>
+  </article>
+</section>
 
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${color},0.7)`;
-    ctx.fill();
+<!-- EDUCATION -->
+<section class="section container" id="education">
+  <div class="section-title reveal">
+    <p>MY ACADEMIC BACKGROUND</p>
+    <h2>My <span>Education</span></h2>
+  </div>
+  <div class="education-card reveal">
+    <div class="education-icon">🎓</div>
+    <div>
+      <small>UNDERGRADUATE</small>
+      <h3>University of Vavuniya</h3>
+      <p>Bachelor of Information and Communication Technology (Honours)</p>
+      <!-- EDIT: add your real coursework / achievements -->
+      <p class="edu-extra"><strong>Relevant coursework:</strong> System Analysis & Design, Programming, Databases</p>
+      <span>Currently Studying</span>
+    </div>
+  </div>
+</section>
 
-    for (let j = index + 1; j < particles.length; j++) {
-      const o = particles[j];
-      const dist = Math.hypot(p.x - o.x, p.y - o.y);
-      if (dist < maxDistance) {
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(o.x, o.y);
-        ctx.strokeStyle = `rgba(${color},${(1 - dist / maxDistance) * 0.13})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-  });
-}
+<!-- EXPERIENCE & ACTIVITIES -->
+<section class="section container" id="experience">
+  <div class="section-title reveal">
+    <p>MY LEARNING JOURNEY</p>
+    <h2>Experience & <span>Activities</span></h2>
+    <p>My academic journey, practical projects and continuous learning.</p>
+  </div>
 
-function animateParticles() {
-  if (!pageVisible || reducedMotion) { animationRunning = false; return; }
-  animationRunning = true;
-  drawParticles();
-  animationFrame = requestAnimationFrame(animateParticles);
-}
-function startParticles() {
-  if (animationRunning || !pageVisible || reducedMotion) return;
-  animateParticles();
-}
-function stopParticles() {
-  if (animationFrame !== null) { cancelAnimationFrame(animationFrame); animationFrame = null; }
-  animationRunning = false;
-}
+  <div class="exp-grid">
+    <article class="exp-card reveal pointer-interactive">
+      <small>ACADEMIC</small>
+      <h3>Academic Projects</h3>
+      <span class="exp-org">University of Vavuniya</span>
+      <p>Building practical knowledge through BICT coursework, programming, database management and software development.</p>
+    </article>
 
-if (canvas && ctx && !reducedMotion) { resizeCanvas(); startParticles(); }
-else if (canvas) canvas.style.display = "none";
+    <article class="exp-card reveal pointer-interactive">
+      <small>SELF-DIRECTED LEARNING</small>
+      <h3>Data Analytics Learning</h3>
+      <span class="exp-org">Independent Learning</span>
+      <p>Developing skills in Power BI, SQL, Python and Excel through hands-on data analysis and dashboard projects.</p>
+    </article>
 
-window.addEventListener("resize", () => { if (!reducedMotion) resizeCanvas(); });
+    <article class="exp-card reveal pointer-interactive">
+      <small>PERSONAL DEVELOPMENT</small>
+      <h3>Software Development</h3>
+      <span class="exp-org">Personal Projects</span>
+      <p>Creating practical applications, including a Hotel Management System with C# Windows Forms and SQL Server, and maintaining projects on GitHub.</p>
+    </article>
+  </div>
+</section>
 
-// 9. VIDEOS: play only when visible
-const backgroundVideos = document.querySelectorAll(".hero-video, .cinematic-banner video, .project-video");
+<!-- CV -->
+<section class="section container" id="cv">
+  <div class="section-title reveal">
+    <p>MY RESUME</p>
+    <h2>Curriculum <span>Vitae</span></h2>
+    <p>View or download my latest CV in PDF format.</p>
+  </div>
+  <div class="cv-card reveal">
+    <div class="cv-icon">📄</div>
+    <div class="cv-info">
+      <small>PROFESSIONAL CV · PDF</small>
+      <h3>Thenuka Dissanayaka</h3>
+      <p>Aspiring Data Analyst · Last updated December 2026</p>
+      <div class="cv-buttons">
+        <a href="files/Thenuka_Dissanayaka_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn primary">View CV ↗</a>
+        <a href="files/Thenuka_Dissanayaka_CV.pdf" download="Thenuka_Dissanayaka_CV.pdf" class="btn cv-outline">Download PDF ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-if ("IntersectionObserver" in window) {
-  const videoObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const video = entry.target;
-      if (entry.isIntersecting && pageVisible) video.play().catch(() => {});
-      else video.pause();
-    });
-  }, { threshold: 0.12 });
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-content reveal">
+    <p>LET'S CONNECT</p>
+    <h2>Let's Create Something <span>Meaningful.</span></h2>
+    <p>Interested in Data Analytics, Business Intelligence and Technology? Feel free to connect with me.</p>
+    <a href="mailto:thenukasandeepa.dev@gmail.com" class="btn primary">Get In Touch ↗</a>
+    <div class="contact-links">
+      <a href="mailto:thenukasandeepa.dev@gmail.com">Email</a>
+      <a href="https://github.com/Thenuka-Dissanayaka" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p class="location">Anuradhapura, Sri Lanka</p>
+  </div>
+</section>
 
-  backgroundVideos.forEach(video => {
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    videoObserver.observe(video);
-  });
-}
+</main>
 
-// 10. PAUSE EVERYTHING WHEN THE TAB IS HIDDEN
-document.addEventListener("visibilitychange", () => {
-  pageVisible = !document.hidden;
-  if (!pageVisible) {
-    stopParticles();
-    backgroundVideos.forEach(v => v.pause());
-  } else {
-    startParticles();
-    backgroundVideos.forEach(v => {
-      const r = v.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < window.innerHeight) v.play().catch(() => {});
-    });
-  }
-});
+<footer><p>© 2026 Thenuka Dissanayaka. All Rights Reserved.</p></footer>
 
-// 11. TOOL ICONS: show the old emoji if an icon fails to load (offline / blocked)
-document.querySelectorAll("img[data-fallback]").forEach(img => {
-  const useFallback = () => {
-    const span = document.createElement("span");
-    span.textContent = img.dataset.fallback;
-    img.replaceWith(span);
-  };
-  img.addEventListener("error", useFallback);
-  if (img.complete && img.naturalWidth === 0) useFallback();
-});
-
-
-// 12. MOUSE-RESPONSIVE PROJECT PREVIEW
-// A soft spotlight follows the pointer; project previews tilt slightly on desktop.
-const pointerFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-if (pointerFine && !reducedMotion) {
-  document.querySelectorAll(".pointer-interactive").forEach(element => {
-    element.addEventListener("pointermove", event => {
-      const rect = element.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const percentX = (x / rect.width) * 100;
-      const percentY = (y / rect.height) * 100;
-
-      element.style.setProperty("--pointer-x", `${percentX}%`);
-      element.style.setProperty("--pointer-y", `${percentY}%`);
-      element.classList.add("pointer-active");
-
-      if (element.hasAttribute("data-tilt")) {
-        const rotateY = ((percentX - 50) / 50) * 3.5;
-        const rotateX = ((50 - percentY) / 50) * 3.5;
-        element.style.transform =
-          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      }
-    });
-
-    element.addEventListener("pointerleave", () => {
-      element.classList.remove("pointer-active");
-      if (element.hasAttribute("data-tilt")) {
-        element.style.transform = "";
-      }
-    });
-  });
-}
+<script src="script.js"></script>
+</body>
+</html>
