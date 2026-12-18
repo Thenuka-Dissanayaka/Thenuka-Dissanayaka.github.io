@@ -1,21 +1,21 @@
 # 🚀 Thenuka Dissanayaka | Personal Portfolio Website
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Portfolio-Live-success?style=for-the-badge&logo=github](https://img.shields.io/badge/Portfolio-Live-success?style=for-the-badge\&logo=github)" alt="Portfolio Live">
-&#x20; \<img src="[https://img.shields.io/badge/Responsive-Design-blue?style=for-the-badge](https://img.shields.io/badge/Responsive-Design-blue?style=for-the-badge)" alt="Responsive">
-&#x20; \<img src="[https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)" alt="Status">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Portfolio-Live-success?style=for-the-badge&logo=github" alt="Portfolio Live">
+  <img src="https://img.shields.io/badge/Responsive-Design-blue?style=for-the-badge" alt="Responsive">
+  <img src="https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge" alt="Status">
+</p>
 
-\<p align="center">
-&#x20; A modern, responsive and interactive personal portfolio website showcasing my academic background, technical skills, projects and professional journey in Data Analytics and Technology.
-\</p>
+<p align="center">
+  A modern, responsive and interactive personal portfolio website showcasing my academic background, technical skills, projects and professional journey in Data Analytics and Technology.
+</p>
 
-\<p align="center">
-&#x20; 🌐 \<strong>Explore My Portfolio\</strong>\<br>
-&#x20; \<a href="[https://thenuka-dissanayaka.github.io/](https://thenuka-dissanayaka.github.io/)">
-&#x20;   \<strong>VISIT LIVE WEBSITE ↗\</strong>
-&#x20; \</a>
-\</p>
+<p align="center">
+  🌐 <strong>Explore My Portfolio</strong><br>
+  <a href="https://thenuka-dissanayaka.github.io/">
+    <strong>VISIT LIVE WEBSITE ↗</strong>
+  </a>
+</p>
 
 ---
 
@@ -28,7 +28,6 @@ I am passionate about Data Analytics, Business Intelligence, Programming and Tec
 I continuously improve my technical knowledge through academic studies, self-learning and hands-on projects.
 
 **Career Interests:**
-
 - Data Analyst
 - Business Intelligence Analyst
 - Power BI Developer
@@ -63,14 +62,14 @@ The website provides visitors with an organized and interactive way to explore m
 
 ## 🛠️ Technologies Used
 
-| Technology   | Purpose                       |
-| ------------ | ----------------------------- |
-| HTML5        | Website structure             |
-| CSS3         | Styling and responsive design |
-| JavaScript   | Interactive functionality     |
-| Git          | Version control               |
-| GitHub       | Source code management        |
-| GitHub Pages | Website deployment            |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Interactive functionality |
+| Git | Version control |
+| GitHub | Source code management |
+| GitHub Pages | Website deployment |
 
 ---
 
@@ -127,14 +126,24 @@ A software development project designed to support hotel management operations.
 
 **University of Vavuniya**
 
-Bachelor of Information and Communication Technology (Honours)
+Bachelor of Information and Communication Technology (Honours)  
 BICT Undergraduate
 
 ---
 
 ## 🌐 Connect With Me
 
-\<p align="left">   \<a href="[https://thenuka-dissanayaka.github.io/](https://thenuka-dissanayaka.github.io/)">     \<img src="[https://img.shields.io/badge/Portfolio-Visit%20Website-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/Portfolio-Visit%20Website-2563EB?style=for-the-badge\&logo=googlechrome\&logoColor=white)">   \</a>   \<a href="[https://github.com/Thenuka-Dissanayaka](https://github.com/Thenuka-Dissanayaka)">     \<img src="[https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)">   \</a>   \<a href="[https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447](https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)">   \</a> \</p>
+<p align="left">
+  <a href="https://thenuka-dissanayaka.github.io/">
+    <img src="https://img.shields.io/badge/Portfolio-Visit%20Website-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white">
+  </a>
+  <a href="https://github.com/Thenuka-Dissanayaka">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  <a href="https://www.linkedin.com/in/thenuka-dissanayaka-997bb1447">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white">
+  </a>
+</p>
 
 ---
 
@@ -142,8 +151,8 @@ BICT Undergraduate
 
 My portfolio website is hosted using **GitHub Pages**.
 
-🔗 **Live Website:**
-[https://thenuka-dissanayaka.github.io/](https://thenuka-dissanayaka.github.io/)
+🔗 **Live Website:**  
+https://thenuka-dissanayaka.github.io/
 
 ---
 
@@ -156,4 +165,10 @@ My portfolio website is hosted using **GitHub Pages**.
 
 ---
 
-\<p align="center">   \<strong>Designed & Developed by Thenuka Dissanayaka\</strong>   \<br>   © 2026 All Rights Reserved.   \<br>\<br>   ⭐ If you find my portfolio interesting, feel free to explore my projects and connect with me! \</p>
+<p align="center">
+  <strong>Designed & Developed by Thenuka Dissanayaka</strong>
+  <br>
+  © 2026 All Rights Reserved.
+  <br><br>
+  ⭐ If you find my portfolio interesting, feel free to explore my projects and connect with me!
+</p>
